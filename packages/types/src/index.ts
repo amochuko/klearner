@@ -1,0 +1,33 @@
+export type WordCategory = "food" | "animal" | "plant" | "place";
+
+export interface Word {
+  id: string;
+  text: string;
+  meaning: string;
+  audioUrl: string;
+  imageUrl: string;
+  category: WordCategory;
+  difficulty: "easy" | "medium" | "hard";
+}
+
+export interface Lesson {
+  id: string;
+  title: string;
+  description: string;
+  words: Word[];
+}
+
+export interface UserProgress {
+  userId: string;
+  completedLesson: string[];
+  xp: number;
+  level: "beginner" | "intermediate" | "advanced";
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  avatar?: string;
+  isPremium: boolean;
+}
