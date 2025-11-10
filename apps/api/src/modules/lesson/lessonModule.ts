@@ -29,5 +29,40 @@ export const LessonModule = createModule({
       meaning: String
     }
   `,
+  resolvers: {
+    Query: {
+      lessons: async (_: any, args: LessonArgs, ctx: { db: Pool }) => {
+        const { level, category } = args;
+        const params: any[] = [];
+        const where: string[] = [];
 
+        if (typeof level === "number") {
+          params.push(level);
+          where.push(`l.level = $${params.length}`);
+        }
+
+        const whereSQL = where.length ? `WHERE ${where.join(" AND ")}` : "";
+        const sql = `
+            SELECT l.id as lesson_id, l.title, l.description, l.level, 
+                json_agg(json_build_object('id', w.id, 'text', w.text, 'meaning', w.meanin)) as words
+            FROM lessons l
+            LEFT JOIN lesson_words lw ON lw.lession_id = l.id
+            LEFT JOIN words w ON w.id = lw.word_id
+            ${whereSQL}
+            GROUP BY l.id
+            ORDER BY l.level
+            LIMIT 100
+        `;
+
+        const { rows } = await ctx.db.query(sql, params);
+        return rows.map((r: any) => ({
+          id: r.lesson_id,
+          title: r.title,
+          description: r.description,
+          level: r.level,
+          words: r.words || [],
+        }));
+      },
+    },
+  },
 });
