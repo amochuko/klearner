@@ -1,14 +1,12 @@
-import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
-import { dbClient } from "../common/db/dbConfig";
+import { dbClient } from "./dbConfig";
 
 const pool = dbClient.getPool();
 
 async function ensureMigrationsTable() {
   await pool.query(
-    `
-        CREATE TABLE IF NOT EXISTS schema_migrations (
+    `CREATE TABLE IF NOT EXISTS learning_app.migrations (
         id serial PRIMARY KEY,
         filename text UNIQUE,
         applied_at timestamptz DEFAULT now())`
@@ -26,7 +24,7 @@ async function run(migrationsDirPath: string) {
 
   for (const file of files) {
     const already = await pool.query(
-      `SELECT 1 FROM schema_migrations 
+      `SELECT 1 FROM learning_app.migrations 
             WHERE filename = $1`,
       [file]
     );
@@ -42,9 +40,10 @@ async function run(migrationsDirPath: string) {
     try {
       await pool.query("BEGIN");
       await pool.query(sql);
-      await pool.query(`INSERT INTO schema_migrations (filename) VALUES ($1)`, [
-        file,
-      ]);
+      await pool.query(
+        `INSERT INTO learning_app.migrations (filename) VALUES ($1)`,
+        [file]
+      );
       await pool.query("COMMIT");
     } catch (err) {
       await pool.query("ROLLBACK");
