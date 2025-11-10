@@ -7,7 +7,7 @@ export interface Word {
   audioUrl: string;
   imageUrl: string;
   category: WordCategory;
-  difficulty: "easy" | "medium" | "hard";
+  level: "easy" | "medium" | "hard";
 }
 
 export interface Lesson {
