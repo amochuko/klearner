@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import pg from "pg";
-import { appConfig } from "../utils/appConfig";
+import { appConfig } from "../common/utils/appConfig";
 
 let pool: pg.Pool;
 
@@ -28,6 +28,8 @@ switch (nodeEnv) {
 
 if (!DATABASE_URL) {
   throw new Error("DATABASE_URL not set!");
+} else {
+  console.log({ nodeEnv, DATABASE_URL });
 }
 
 export const dbClient = {
@@ -40,10 +42,10 @@ export const dbClient = {
   },
 };
 
-dbClient.getPool().on("connect", async (client) => {
-  // 👇 set the schema explicitly
-  await client.query(`SET search_path TO learning_app`);
-});
+// dbClient.getPool().on("connect", async (client) => {
+//   // 👇 set the schema explicitly
+//   await client.query(`SET search_path TO learning_app`);
+// });
 
 dbClient.getPool().on("error", (err) => {
   console.log("Unexpected error on idle client: ", err);
