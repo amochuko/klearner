@@ -61,7 +61,7 @@ export const WordModule = createModule({
       word: async (_: any, args: { id: string }, ctx: { db: Pool }) => {
         const { rows } = await ctx.db.query(
           `SELECT id, text, meaning, audio_url, image_url, category, level
-            FROM words
+            FROM learning_app.words
             WHERE id=$1`,
           [args.id]
         );
