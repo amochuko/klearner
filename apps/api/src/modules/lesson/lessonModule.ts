@@ -63,6 +63,31 @@ export const LessonModule = createModule({
           words: r.words || [],
         }));
       },
+      lesson: async (_: any, args: { id: string }, ctx: { db: Pool }) => {
+        const result = await ctx.db.query(
+          `
+            SELECT l.id as lesson_id, l.title, l.description, l.level, 
+            json_agg(json_build_object('id', w.id, 'text', w.text, 'meaning', w.meaning)) as words
+            FROM lessons l
+            LEFT JOIN lesson_words lw ON lw.lesson_id = l.id
+            LEFT JOIN words w ON w.id = lw.word_id
+            WHERE l.id = $1 
+            GROUP BY l.id
+            `,
+          [args.id]
+        );
+
+        const r = result.rows[0];
+        if (!r) return null;
+
+        return {
+          id: r.lesson_id,
+          title: r.title,
+          description: r.description,
+          level: r.level,
+          words: r.words || [],
+        };
+      },
     },
   },
 });
