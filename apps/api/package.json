@@ -1,5 +1,5 @@
 {
-  "name": "api",
+  "name": "@repo/api",
   "version": "0.0.1",
   "private": true,
   "description": "",
@@ -18,11 +18,14 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@repo/types": "*",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.19.0",
+    "@types/pg": "^8.15.6",
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
+    "dotenv": "^16.0.3",
     "eslint": "^9.39.1",
     "jest": "^30.2.0",
     "ts-node": "^10.9.2",
@@ -30,9 +33,9 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
+    "@envelop/graphql-modules": "^9.0.0",
     "@graphql-tools/schema": "^10.0.27",
     "@graphql-yoga/node": "^3.9.1",
-    "dotenv": "^16.0.3",
     "graphql": "^16.12.0",
     "graphql-modules": "^3.0.0",
     "pg": "^8.16.3",
