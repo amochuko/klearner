@@ -11,7 +11,8 @@
     "start": "node dist/index.ts",
     "seed": "ts-node src/db/seed.ts",
     "lint": "eslint . --ext .ts,.js",
-    "migrate": "ts-node src/db/migrate.ts"
+    "migrate": "ts-node src/db/migrate.ts",
+    "migrate:seed:db": "npm run migrate && npm run seed"
   },
   "keywords": [],
   "author": "",
