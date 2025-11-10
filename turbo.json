@@ -16,6 +16,20 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "migrate": {
+      "cache": false,
+      "outputs": []
+    },
+    "seed": {
+      "dependsOn": ["migrate"],
+      "cache": false,
+      "outputs": []
+    },
+    "migrate:seed:db": {
+      "dependsOn": ["migrate", "seed"],
+      "cache": false,
+      "outputs": []
     }
   }
 }
