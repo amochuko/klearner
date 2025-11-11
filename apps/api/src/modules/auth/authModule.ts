@@ -17,14 +17,19 @@ export const AuthModule = createModule({
       me: User
     }
 
-    extend type mutation {
+    extend type Mutation {
       register(input: RegisterInput!): AuthPayload!
-      login(email: String!, password: String!): AuthPayload!
+      login(input: LoginInput!): AuthPayload!
     }
 
     input RegisterInput {
-      name: String
-      email: String
+      name: String!
+      email: String!
+      password: String!
+    }
+   
+    input LoginInput {
+      email: String!
       password: String!
     }
 
@@ -60,24 +65,24 @@ export const AuthModule = createModule({
 
         const pwdHashed = await bcrypt.hash(password, SALT_ROUND);
         const result = await ctx.db.query(
-          `INSERT INTO users (name, email, password_hash)
+          `INSERT INTO learning_app.users (name, email, password_hash)
                 VALUES ($1, $2, $3)
                 RETURNING id, name, email, is_premium`,
           [name || null, email, pwdHashed]
         );
 
-        const user = result.rows[0] as User;
+        const user = result.rows[0];
         const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, {
           expiresIn: EXPIRES_IN,
         });
-
+        
         return {
           token,
           user: {
             id: user.id,
             name: user.name,
             email: user.email,
-            isPremium: user.isPremium,
+            isPremium: user.is_premium,
           },
         };
       },
@@ -88,7 +93,7 @@ export const AuthModule = createModule({
       ) => {
         const result = await ctx.db.query(
           `SELECT id, name, email, password_hash, is_premium
-            FROM learner_app.users 
+            FROM learning_app.users 
             WHERE email = $1`,
           [args.email]
         );
