@@ -3,6 +3,9 @@ import "dotenv/config";
 import path from "node:path";
 
 export const appConfig = {
+  // basic in-memory rate limiter (token-bucker) per IP
+  RATE_LIMIT_TOKENS: 100, // token per window
+  RATE_LIMIT_WINDOW_MS: 60*1000, // 1 minutes
   EMAIL_FROM: String(process.env.EMAIL_FROM),
   FRONTEND_URL: String(process.env.FRONTEND_URL),
   SMTP_PASS: String(process.env.SMTP_PASS),
