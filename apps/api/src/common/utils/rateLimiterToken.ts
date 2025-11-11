@@ -4,10 +4,16 @@ const buckers = new Map<string, { token: number; lastRefill: number }>();
 
 /**
  *  This is a simple rate-limiter by IP to prevent system abuse
+ * 
+ * Rate limiter is intentionally minimal and in-memory (suitable for 
+ * development and low traffic). For production, 
+ * replace with Redis-backed rate limiter (e.g., rate-limiter-flexible) 
+ * so limits persist across instances.
+ * 
  * @param ip string
  * @returns boolean
  */
-export function consumeToken(ip: string) {
+export function rateLimiterToken(ip: string) {
   const now = Date.now();
   const bucker = buckers.get(ip) || {
     token: appConfig.RATE_LIMIT_TOKENS,
