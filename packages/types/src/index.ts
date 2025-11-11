@@ -31,3 +31,15 @@ export interface User {
   avatar?: string;
   isPremium: boolean;
 }
+
+export interface Match {
+  id: string;
+  hostUserId: string;
+  status: "waiting" | "running" | "finished" | "cancelled";
+  maxPlayers: number;
+  category: string;
+  level: number;
+  createdAt: string | null;
+  startedAt: string | null;
+  endedAt: string | null;
+}
