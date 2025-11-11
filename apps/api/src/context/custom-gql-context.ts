@@ -2,7 +2,7 @@ import { YogaInitialContext } from "graphql-yoga";
 import jwt from "jsonwebtoken";
 import { Pool } from "pg";
 import { appConfig } from "../common/utils/appConfig";
-import { consumeToken } from "../common/utils/consumeToken";
+import { rateLimiterToken } from "../common/utils/rateLimiterToken";
 import { dbClient } from "../db/dbConfig";
 
 export interface CustomGQLContext extends GraphQLModules.ModuleContext {
@@ -16,7 +16,7 @@ export async function createContext(
   ctx: YogaInitialContext
 ): Promise<Partial<CustomGQLContext>> {
   const ip = ctx.request.headers.get("x-forwarded-for") || "unknown";
-  const allowed = consumeToken(ip);
+  const allowed = rateLimiterToken(ip);
 
   if (!allowed) {
     throw new Error("Rate limit exceeded!");
