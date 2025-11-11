@@ -22,52 +22,59 @@ export const MatchModule = createModule({
   id: "match-module",
   dirname: __dirname,
   typeDefs: gql`
-    matches(status: String): [Match!]!
-    match(id:ID!):Match
-    
-    extend type Mutation {
-        createMatch(maxPlayers:Int, level:Int, category: String):Match!
-        joinMatch(matchId: ID!): Match!
-        startMatch(matchId:ID!): Match!
-        submitRoundResult(matchId:ID!, roundIndex:Int!, correctUserId:ID!, wordId: ID!): Boolean!
+    extend type Query {
+      matches(status: String): [Match!]!
+      match(id: ID!): Match
     }
 
-    extend type Subscription{
-        matchUpdated(matchId:ID!):Match
-        roundStarted(matchId: ID!): Round 
-        roundResult(matchId: ID!): RoundResult 
+    type Mutation {
+      createMatch(maxPlayers: Int, level: Int, category: String): Match!
+      joinMatch(matchId: ID!): Match!
+      startMatch(matchId: ID!): Match!
+      submitRoundResult(
+        matchId: ID!
+        roundIndex: Int!
+        correctUserId: ID!
+        wordId: ID!
+      ): Boolean!
     }
 
-    type Match{
-        id:ID!
-        hostUserID:ID 
-        status: String
-        maxPlayers:Int 
-        category: String
-        level:Int 
-        createdAt: String
-        endedAt: String
-        participants: [Participant!]
+    type Subscription {
+      matchUpdated(matchId: ID!): Match
+      roundStarted(matchId: ID!): Round
+      roundResult(matchId: ID!): RoundResult
     }
 
-    type Participant{
-        userId:String!
-        score:Int 
-        joinedAt:String
+    type Match {
+      id: ID!
+      hostUserID: ID
+      status: String
+      maxPlayers: Int
+      category: String
+      level: Int
+      createdAt: String
+      endedAt: String
+      participants: [Participant!]
+    }
+
+    type Participant {
+      userId: String!
+      score: Int
+      joinedAt: String
     }
 
     type Round {
-        roundIndex: Int!
-        wordId: ID 
-        startAt: String
+      roundIndex: Int!
+      wordId: ID
+      startAt: String
     }
 
     type RoundResult {
-        roundIndex:Int!
-        wordID:
-        correctUserId:ID
+      roundIndex: Int!
+      wordID: ID
+      correctUserId: ID
     }
-    `,
+  `,
   resolvers: {
     Query: {
       matches: async (_: any, args: { status: string }, ctx: { db: Pool }) => {
@@ -266,7 +273,6 @@ export const MatchModule = createModule({
         return true;
       },
     },
-
     Subscription: {
       matchUpdated: {
         subscribe: (_: any, { matchId }: any) =>
