@@ -31,8 +31,12 @@ app.use(
       }
       return compression.filter(req, res);
     },
-  })
+  }),
 );
+
+app.get("/", (req, res) => {
+  res.json({ data: "Welcome to KLeaner api!" });
+});
 
 app.use(yoga.graphqlEndpoint, yogaRouter);
 
