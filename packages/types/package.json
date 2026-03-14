@@ -1,5 +1,5 @@
 {
-  "name": "@repo/types",
+  "name": "@klearner/types",
   "version": "0.0.0",
   "description": "Provides types for the app",
   "exports": {
