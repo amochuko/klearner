@@ -42,10 +42,13 @@ export const dbClient = {
   },
 };
 
-// dbClient.getPool().on("connect", async (client) => {
-//   // 👇 set the schema explicitly
-//   await client.query(`SET search_path TO learning_app`);
-// });
+dbClient.getPool().on("connect", async (client) => {
+  // 👇 set the schema explicitly
+  console.log("DB connected...");
+  console.log("Creating schema: ", appConfig.dbSchemaName);
+
+  await client.query(`CREATE SCHEMA IF NOT EXISTS ${appConfig.dbSchemaName}`);
+});
 
 dbClient.getPool().on("error", (err) => {
   console.log("Unexpected error on idle client: ", err);
@@ -78,7 +81,7 @@ export async function sql<T extends pg.QueryResultRow = any>(args: SQLArgs) {
 // Transaction support
 export async function sqlWithTransaction<T>(
   // eslint-disable-next-line no-unused-vars
-  fn: (c: pg.PoolClient) => Promise<T>
+  fn: (c: pg.PoolClient) => Promise<T>,
 ): Promise<T> {
   const client = await dbClient.getPool().connect();
 
