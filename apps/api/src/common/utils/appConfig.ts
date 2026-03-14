@@ -5,7 +5,7 @@ import path from "node:path";
 export const appConfig = {
   // basic in-memory rate limiter (token-bucker) per IP
   RATE_LIMIT_TOKENS: 100, // token per window
-  RATE_LIMIT_WINDOW_MS: 60*1000, // 1 minutes
+  RATE_LIMIT_WINDOW_MS: 60 * 1000, // 1 minutes
   EMAIL_FROM: String(process.env.EMAIL_FROM),
   FRONTEND_URL: String(process.env.FRONTEND_URL),
   SMTP_PASS: String(process.env.SMTP_PASS),
@@ -33,9 +33,6 @@ export const appConfig = {
   PGDB_TEST_CONNECTION_STRING: process.env.PGDB_TEST_CONNECTION_STRING,
   basePath: "/api",
   PORT: process.env.PORT || 4000,
-  migrationPath: path.resolve("src", "migrations"),
-  migrationTableSqlScriptPath: path.resolve(
-    "src/",
-    "migrations/000_create_migration_table.sql"
-  ),
+  migrationPath: path.resolve("src", "/migrations"),
+  dbSchemaName: process.env.DB_SCHEMA_NAME,
 };
