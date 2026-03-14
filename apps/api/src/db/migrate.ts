@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { dbClient } from "./dbConfig";
+import { appConfig } from "../common/utils/appConfig";
 
 const pool = dbClient.getPool();
 
@@ -56,7 +57,7 @@ async function run(migrationsDirPath: string) {
   await pool.end();
 }
 
-run("migrations").catch((err) => {
+run(appConfig.migrationPath).catch((err) => {
   console.log("Migration error:", err);
   process.exit(1);
 });
