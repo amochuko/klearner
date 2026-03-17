@@ -7,7 +7,7 @@ import { ProgressModule } from "./progress/progressModule";
 import { WordModule } from "./word/wordModule";
 import { UserModule } from "./user/userModule";
 
-export const application = createApplication({
+export const graphModuleAapp = createApplication({
   modules: [
     WordModule,
     UserModule,
