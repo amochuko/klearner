@@ -2,7 +2,7 @@
 import pg from "pg";
 import { appConfig } from "../common/utils/appConfig";
 
-let pool: pg.Pool;
+let pool: pg.Pool | null = null;
 
 const nodeEnv = process.env.NODE_ENV;
 
@@ -28,8 +28,6 @@ switch (nodeEnv) {
 
 if (!DATABASE_URL) {
   throw new Error("DATABASE_URL not set!");
-} else {
-  console.log({ nodeEnv, DATABASE_URL });
 }
 
 export const dbClient = {
@@ -42,28 +40,55 @@ export const dbClient = {
   },
 };
 
-dbClient.getPool().on("connect", async (client) => {
-  // 👇 set the schema explicitly
-  console.log("DB connected...");
-  console.log("Creating schema: ", appConfig.dbSchemaName);
+export async function closeDBClient() {
+  if (pool) {
+    await pool.end();
+    pool = null;
+  }
+}
 
-  await client.query(`CREATE SCHEMA IF NOT EXISTS ${appConfig.dbSchemaName}`);
-});
+export async function initDB() {
+  const pool = dbClient.getPool();
+  const client = await pool.connect();
 
-dbClient.getPool().on("error", (err) => {
-  console.log("Unexpected error on idle client: ", err);
-  process.exit(-1);
-});
+  try {
+    console.log("DB connected...");
+
+    const schemaExists = await client.query(`
+    SELECT nspname FROM pg_catalog.pg_namespace
+    WHERE nspname NOT LIKE 'pg_%' AND nspname != 'information_schema';
+    `);
+
+    const exists = schemaExists.rows.some(
+      (row) => row.nspname === appConfig.dbSchemaName,
+    );
+
+    if (!exists) {
+      // 👇 set the schema explicitly
+      console.log("Creating schema: ", appConfig.dbSchemaName);
+      await client.query(
+        `CREATE SCHEMA IF NOT EXISTS ${appConfig.dbSchemaName}`,
+      );
+    }
+  } catch (err) {
+    console.log("Unexpected error on idle client: ", err);
+    process.exit(-1);
+  } finally {
+    client.release();
+  }
+}
 
 type SQLArgs = {
   text: string;
   params?: any[];
 };
 export async function sql<T extends pg.QueryResultRow = any>(args: SQLArgs) {
-  const client = await dbClient.getPool().connect();
+  // const client = await pool.connect();
+  const pool = dbClient.getPool();
+  const client = await pool.connect();
 
   try {
-    const result = await client.query<T>(args.text, args.params);
+    const result = await pool.query<T>(args.text, args.params);
     return result;
   } catch (err) {
     console.error("❌ sql::DBQuery error:", err);
@@ -83,7 +108,9 @@ export async function sqlWithTransaction<T>(
   // eslint-disable-next-line no-unused-vars
   fn: (c: pg.PoolClient) => Promise<T>,
 ): Promise<T> {
-  const client = await dbClient.getPool().connect();
+  // const client = await pool!.connect();
+  const pool = dbClient.getPool();
+  const client = await pool.connect();
 
   try {
     await client.query("BEGIN");

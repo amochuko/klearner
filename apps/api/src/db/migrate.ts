@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { dbClient } from "./dbConfig";
-import { appConfig } from "../common/utils/appConfig";
 
 const pool = dbClient.getPool();
 
@@ -10,11 +9,11 @@ async function ensureMigrationsTable() {
     `CREATE TABLE IF NOT EXISTS learning_app.migrations (
         id serial PRIMARY KEY,
         filename text UNIQUE,
-        applied_at timestamptz DEFAULT now())`
+        applied_at timestamptz DEFAULT now())`,
   );
 }
 
-async function run(migrationsDirPath: string) {
+export async function runDBMigration(migrationsDirPath: string) {
   const migrationDir = path.join(__dirname, migrationsDirPath);
   const files = fs
     .readdirSync(migrationDir)
@@ -27,7 +26,7 @@ async function run(migrationsDirPath: string) {
     const already = await pool.query(
       `SELECT 1 FROM learning_app.migrations 
             WHERE filename = $1`,
-      [file]
+      [file],
     );
 
     if (already.rowCount! > 0) {
@@ -43,7 +42,7 @@ async function run(migrationsDirPath: string) {
       await pool.query(sql);
       await pool.query(
         `INSERT INTO learning_app.migrations (filename) VALUES ($1)`,
-        [file]
+        [file],
       );
       await pool.query("COMMIT");
     } catch (err) {
@@ -54,10 +53,4 @@ async function run(migrationsDirPath: string) {
   }
 
   console.log("Migration complete.");
-  await pool.end();
 }
-
-run(appConfig.migrationPath).catch((err) => {
-  console.log("Migration error:", err);
-  process.exit(1);
-});
