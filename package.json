@@ -13,8 +13,13 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.5",
+    "@types/jest": "^30.0.0",
     "@types/morgan": "^1.9.10",
+    "jest": "^30.3.0",
     "prettier": "^3.6.2",
+    "reflect-metadata": "^0.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
     "turbo": "^2.6.0",
     "typescript": "5.9.2"
   },
@@ -27,18 +32,14 @@
     "packages/*"
   ],
   "dependencies": {
-    "@types/bcrypt": "^6.0.0",
-    "@types/jsonwebtoken": "^9.0.10",
     "bcrypt": "^6.0.0",
     "compression": "^1.8.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "express": "^5.1.0",
-    "graphql-subscriptions": "^3.0.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.1",
-    "nanoid": "^5.1.6",
-    "reflect-metadata": "^0.2.2"
+    "nanoid": "^5.1.6"
   }
 }
