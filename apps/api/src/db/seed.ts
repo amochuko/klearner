@@ -1,4 +1,4 @@
-import { Word } from "@repo/types";
+import { Word } from "@klearner/types";
 import { dbClient } from "./dbConfig";
 
 const pool = dbClient.getPool();
