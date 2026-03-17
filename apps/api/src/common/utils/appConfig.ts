@@ -13,6 +13,8 @@ export const appConfig = {
   SMTP_PORT: String(process.env.SMTP_PORT),
   SMTP_USER: String(process.env.SMTP_USER),
   COOKIE_SECRET: String(process.env.COOKIE_SECRET),
+  JWT_ISSUE: String(process.env.JWT_ISSUE),
+  JWT_AUDIENCE: String(process.env.JWT_AUDIENCE),
   JWT_SECRET: String(process.env.JWT_SECRET),
   JWT_RESET_SECRET: String(process.env.JWT_RESET_SECRET),
   RESET_TOKEN_EXPIRY_SECONDS: String(process.env.RESET_TOKEN_EXPIRY_SECONDS),
