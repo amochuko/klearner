@@ -43,4 +43,31 @@ describe("AuthDao", () => {
       `new row for relation \"users"\ violates check constraint \"email_not_empty\"`,
     );
   });
+
+  it("insert and return sum of users", async () => {
+    const users = [
+      {
+        email: "abc@email.com",
+        name: "king fisher",
+        password: "qoqiwuuqyhaodie",
+      },
+      {
+        email: "cde@mail.com",
+        name: "trail gamer",
+        password: "qoqiwuuqyhaodie",
+      },
+      {
+        email: "efg@mail.com",
+        name: "timer been",
+        password: "qoqiwuuqyhaodie",
+      },
+    ];
+
+    users.forEach(async (u) => {
+      await authDao.insert(u);
+    });
+
+    const userArr = await authDao.findAll();
+    expect(users.length).toBe(userArr.length);
+  });
 });
