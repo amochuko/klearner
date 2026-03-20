@@ -88,4 +88,15 @@ describe("AuthDao", () => {
       `duplicate key value violates unique constraint \"users_email_key\"`,
     );
   });
+
+  it("fetches user by email", async () => {
+    await authDao.insert({
+      email: "abc@mail.com",
+      name: "roser russell",
+      password: "qoqiwuuqyhaodie",
+    });
+
+    const user = await authDao.findByEmail("abc@mail.com");
+    expect(user.name).toBe("roser russell");
+  });
 });
