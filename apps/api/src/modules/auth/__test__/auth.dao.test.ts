@@ -70,4 +70,22 @@ describe("AuthDao", () => {
     const userArr = await authDao.findAll();
     expect(users.length).toBe(userArr.length);
   });
+
+  it("throws on non-unique emails", async () => {
+    await authDao.insert({
+      email: "abc@mail.com",
+      name: "king fisher",
+      password: "qoqiwuuqyhaodie",
+    });
+
+    await expect(
+      authDao.insert({
+        email: "abc@mail.com",
+        name: "tiler trail",
+        password: "qwc23iwuuqyhaodie",
+      }),
+    ).rejects.toThrow(
+      `duplicate key value violates unique constraint \"users_email_key\"`,
+    );
+  });
 });
