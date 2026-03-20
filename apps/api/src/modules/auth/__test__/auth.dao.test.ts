@@ -31,4 +31,16 @@ describe("AuthDao", () => {
       }),
     ).rejects.toThrow(`password_hash_check`);
   });
+
+  it("throws when an email is empty string", async () => {
+    await expect(
+      authDao.insert({
+        email: "",
+        name: "king fisher",
+        password: "qoqiwuuqyhaodie",
+      }),
+    ).rejects.toThrow(
+      `new row for relation \"users"\ violates check constraint \"email_not_empty\"`,
+    );
+  });
 });
