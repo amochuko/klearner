@@ -120,4 +120,23 @@ describe("AuthDao", () => {
     expect(spy).toHaveBeenCalled();
     expect(user.id).toBe(userId);
   });
+
+  it("confirms user is update by id", async () => {
+    const user = await authDao.insert({
+      email: "abc@mail.com",
+      name: "roser russell",
+      password: "qoqiwuuqyhaodie",
+    });
+
+    const newEmail = "rogers.davis@gmail.com";
+    const newName = "Rogers Davis";
+
+    const updatedUser = await authDao.updateById(user.id, {
+      name: newName,
+      email: newEmail,
+    });
+
+    expect(updatedUser.name).toBe(newName);
+    expect(updatedUser.email).toBe(newEmail);
+  });
 });
