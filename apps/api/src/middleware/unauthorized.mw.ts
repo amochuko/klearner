@@ -1,6 +1,7 @@
 import { GraphQLError } from "graphql";
 import { MiddlewareContext } from "graphql-modules";
-import { AuthService } from "../common/services/auth.service";
+import { AuthService } from "../modules/auth/auth.service";
+
 
 export async function unAuthorizedMW(
   { root, args, context, info }: MiddlewareContext,
