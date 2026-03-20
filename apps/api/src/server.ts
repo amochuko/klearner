@@ -4,6 +4,7 @@ import http from "node:http";
 import { debug } from "node:util";
 import app from "./app";
 import { appConfig } from "./common/utils/appConfig";
+import { yoga } from "./yoga";
 
 
 const server = http.createServer(app);
@@ -14,9 +15,9 @@ server.listen(appConfig.PORT, () => {
   );
 });
 
-// server.once("close", async () => {
-//   await yoga..dispose();
-// });
+server.once("close", async () => {
+  await yoga.dispose();
+});
 
 process.on("SIGTERM", () => {
   debug("SIGTERM signal received: closing HTTP server.");
