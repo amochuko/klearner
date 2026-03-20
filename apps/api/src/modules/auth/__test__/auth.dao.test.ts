@@ -63,9 +63,9 @@ describe("AuthDao", () => {
       },
     ];
 
-    users.forEach(async (u) => {
+    for (const u of users) {
       await authDao.insert(u);
-    });
+    }
 
     const userArr = await authDao.findAll();
     expect(users.length).toBe(userArr.length);
