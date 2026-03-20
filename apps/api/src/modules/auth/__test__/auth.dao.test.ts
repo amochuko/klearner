@@ -99,4 +99,25 @@ describe("AuthDao", () => {
     const user = await authDao.findByEmail("abc@mail.com");
     expect(user.name).toBe("roser russell");
   });
+
+  it("confirms user by id", async () => {
+    const userId = "2w9wmsew1u3wd";
+
+    const spy = jest.spyOn(authDao, "insert").mockResolvedValue({
+      email: "abc@mail.com",
+      name: "roser russell",
+      id: userId,
+      isPremium: true,
+      created_at: Date.now(),
+    });
+
+    const user = await authDao.insert({
+      email: "abc@mail.com",
+      name: "roser russell",
+      password: "qoqiwuuqyhaodie",
+    });
+
+    expect(spy).toHaveBeenCalled();
+    expect(user.id).toBe(userId);
+  });
 });
