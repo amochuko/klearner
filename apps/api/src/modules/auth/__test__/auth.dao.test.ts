@@ -139,4 +139,18 @@ describe("AuthDao", () => {
     expect(updatedUser.name).toBe(newName);
     expect(updatedUser.email).toBe(newEmail);
   });
+
+  it("deletes a user by id", async () => {
+    const user = await authDao.insert({
+      email: "abc@mail.com",
+      name: "roser russell",
+      password: "qoqiwuuqyhaodie",
+    });
+
+    await authDao.deleteById(user.id);
+
+    const users = await authDao.findAll();
+
+    expect(users).toEqual([]);
+  });
 });
