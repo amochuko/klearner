@@ -1,6 +1,6 @@
-import {testkit} from 'graphql-modules';
+import { testkit } from "graphql-modules";
 import { graphModuleAapp } from "../app";
-import { UserModule } from '../user/userModule';
+import { UserModule } from "../user/user.module";
 
 describe("Testing the graphql-modules Application", () => {
   test("Replacing a module", () => {
