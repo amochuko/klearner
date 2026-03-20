@@ -12,5 +12,15 @@ describe("AuthDao", () => {
     expect(users.length).toBe(0);
   });
 
+  it("insert a user on register call", async () => {
+    const user = await authDao.insert({
+      email: "demo@mail.com",
+      name: "JonDoe",
+      password: "abc123z3232",
+    });
+
+    expect(user.name).toBe("JonDoe");
+  });
+
 
 });
