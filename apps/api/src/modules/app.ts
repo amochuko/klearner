@@ -1,11 +1,11 @@
 import "dotenv/config";
 import { createApplication } from "graphql-modules";
-import { AuthModule } from "./auth/authModule";
-import { LessonModule } from "./lesson/lessonModule";
+import { AuthModule } from "./auth/auth.module";
+import { LessonModule } from "./lesson/lesson.module";
 import { MatchModule } from "./match/matchModule";
 import { ProgressModule } from "./progress/progressModule";
-import { WordModule } from "./word/wordModule";
-import { UserModule } from "./user/userModule";
+import { UserModule } from "./user/user.module";
+import { WordModule } from "./word/word.module";
 
 export const graphModuleAapp = createApplication({
   modules: [
