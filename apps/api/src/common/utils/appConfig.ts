@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import path from "node:path";
 
@@ -37,4 +36,6 @@ export const appConfig = {
   PORT: process.env.PORT || 4000,
   migrationPath: path.resolve("src", "/migrations"),
   dbSchemaName: process.env.DB_SCHEMA_NAME,
+  JWT_SALT_ROUND: process.env.JWT_SALT_ROUND,
+  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN,
 };
