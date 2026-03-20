@@ -22,5 +22,13 @@ describe("AuthDao", () => {
     expect(user.name).toBe("JonDoe");
   });
 
-
+  it("throws when an password is empty string", async () => {
+    await expect(
+      authDao.insert({
+        email: "king@island.com",
+        name: "king fisher",
+        password: "",
+      }),
+    ).rejects.toThrow(`password_hash_check`);
+  });
 });
