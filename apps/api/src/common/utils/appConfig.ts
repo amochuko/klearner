@@ -38,4 +38,5 @@ export const appConfig = {
   dbSchemaName: process.env.DB_SCHEMA_NAME,
   JWT_SALT_ROUND: process.env.JWT_SALT_ROUND,
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN,
+  CSRF_TOKEN: String(process.env.CSRF_TOKEN),
 };
