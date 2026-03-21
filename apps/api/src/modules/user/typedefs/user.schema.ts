@@ -20,7 +20,8 @@ export const userSchema = gql`
     id: ID!
     name: String!
     email: String!
-    isPremium: Boolean!
+    isPremium: Boolean
+    password: String!
     created_at: Date!
     updated_at: Date
   }
@@ -28,11 +29,13 @@ export const userSchema = gql`
   input UserCreateInput {
     name: String!
     email: String!
+    password: String!
   }
 
   input UserUpdateInput {
     name: String!
     email: String!
+    password: String!
   }
 
   interface CommonType {
