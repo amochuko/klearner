@@ -39,28 +39,14 @@ export const userSchema = gql`
   }
 
   input UserFilterInput {
-    filter: UserFilterArgs
+    filter: UserFilterArgsInput
   }
 
-  type UserFilterArgs {
+  input UserFilterArgsInput {
     byEmail: String
     skip: Int
     take: Int
     term: String
-  }
-  interface CommonType {
-    id: ID!
-    created_at: Date!
-    updated_at: Date
-  }
-
-  interface MutationResponse {
-    "Similar to HTTP status code, represents the status of the mutation"
-    code: Int!
-    "Indicates whether the mutation was successful"
-    success: Boolean!
-    "Human-readable message for the UI"
-    message: String!
   }
 
   type UserMutationResponse implements MutationResponse {
