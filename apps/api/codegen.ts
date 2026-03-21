@@ -19,7 +19,15 @@ const config: CodegenConfig = {
         "typescript-resolvers",
       ],
       config: {
-        contextType: "./src/gql-context/custom-context#CustomGQLContext",
+        contextType: "../gql-context/custom-context#CustomGQLContext",
+      },
+    },
+    "src/generated-types/zod-schemas.ts": {
+      plugins: ["typescript-validation-schema"],
+      config: {
+        schema: "zodv4",
+        importFrom: "./graphql", // Import generated types
+        useTypeImport: true,
       },
     },
   },
