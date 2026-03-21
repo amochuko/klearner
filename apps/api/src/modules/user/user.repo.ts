@@ -1,18 +1,18 @@
 import { Injectable } from "graphql-modules";
 import "reflect-metadata";
 import { IDAO } from "../../common/interface/dao.interface";
-import { User } from "../../generated-types/graphql";
+import { User, UserCreateInput, UserFilterInput } from "../../generated-types/graphql";
 import UserDAO from "./user.dao";
 
 @Injectable()
 export class UserRepo implements IDAO<any> {
   constructor(private userDao: UserDAO) {}
 
-  async insert(args: any) {
+  async insert(args: UserCreateInput) {
     return await this.userDao.insert(args);
   }
 
-  async findAll(args?: any) {
+  async findAll(args?: UserFilterInput) {
     return await this.userDao.findAll(args);
   }
 
