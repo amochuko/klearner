@@ -5,7 +5,7 @@ export const userSchema = gql`
 
   extend type Query {
     user: User
-    users: [User!]!
+    users(args: UserFilterInput): [User!]!
     userByEmail(email: String!): User
     userById(id: ID!): User
   }
@@ -38,6 +38,16 @@ export const userSchema = gql`
     password: String!
   }
 
+  input UserFilterInput {
+    filter: UserFilterArgs
+  }
+
+  type UserFilterArgs {
+    byEmail: String
+    skip: Int
+    take: Int
+    term: String
+  }
   interface CommonType {
     id: ID!
     created_at: Date!
