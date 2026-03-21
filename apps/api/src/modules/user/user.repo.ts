@@ -24,8 +24,8 @@ export class UserRepo implements IDAO<any> {
     return await this.userDao.findByEmail(email);
   }
 
-  updateById(id: string, body: Partial<any>): Promise<any> {
-    throw new Error("Method not implemented.");
+  async updateById(id: string, body: Partial<User>): Promise<User> {
+    return await this.userDao.updateById(id, body);
   }
 
   async deleteById(id: string): Promise<boolean | null> {
