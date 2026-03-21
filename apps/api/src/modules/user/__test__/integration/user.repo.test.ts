@@ -1,4 +1,4 @@
-import { User } from "../../../../generated-types/graphql";
+import { UserCreateInput } from "../../../../generated-types/graphql";
 import UserDAO from "../../user.dao";
 import { UserRepo } from "../../user.repo";
 
@@ -14,9 +14,10 @@ describe("UserRepo", () => {
   });
 
   it("should save and retrieve user", async () => {
-    const user: Partial<User> = {
+    const user: UserCreateInput = {
       email: "me@mail.com",
       name: "jack fisher",
+      password: "wieyeow2432",
     };
 
     await userRepo.insert(user);
@@ -26,9 +27,10 @@ describe("UserRepo", () => {
   });
 
   it("should save, retrieve, delete and return empty list", async () => {
-    const user: Partial<User> = {
+    const user: UserCreateInput = {
       email: "me@mail.com",
       name: "jack fisher",
+      password: "eiiwyowoo2933",
     };
 
     const u = await userRepo.insert(user);
@@ -42,9 +44,10 @@ describe("UserRepo", () => {
   });
 
   it("should save, retrieve, and update user", async () => {
-    const user: Partial<User> = {
+    const user: UserCreateInput = {
       email: "me@mail.com",
       name: "jack fisher",
+      password: "aduepw2342",
     };
 
     const found = await userRepo.insert(user);
@@ -57,7 +60,7 @@ describe("UserRepo", () => {
     expect(updated.email).toBe("you@email.com");
 
     const allUsers = await userRepo.findAll();
-    
+
     expect(allUsers).toHaveLength(1);
     expect(allUsers[0]).toHaveProperty("email", "you@email.com");
   });
