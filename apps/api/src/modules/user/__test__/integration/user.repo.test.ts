@@ -40,4 +40,25 @@ describe("UserRepo", () => {
     const allUsers = await userRepo.findAll();
     expect(allUsers.length).toBe(0);
   });
+
+  it("should save, retrieve, and update user", async () => {
+    const user: Partial<User> = {
+      email: "me@mail.com",
+      name: "jack fisher",
+    };
+
+    const found = await userRepo.insert(user);
+
+    const updated = await userRepo.updateById(found.id, {
+      email: "you@email.com",
+    });
+
+    expect(found.email).toBe("me@mail.com");
+    expect(updated.email).toBe("you@email.com");
+
+    const allUsers = await userRepo.findAll();
+    
+    expect(allUsers).toHaveLength(1);
+    expect(allUsers[0]).toHaveProperty("email", "you@email.com");
+  });
 });
