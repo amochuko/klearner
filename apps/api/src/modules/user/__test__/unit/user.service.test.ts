@@ -33,5 +33,41 @@ describe("UserService", () => {
     );
   });
 
+  it("should findAll users with filter", async () => {
+    const users: User[] = [
+      {
+        email: "me@mail.com",
+        id: "juwy218saiqoam2928",
+        name: "james bay",
+        password: "hsgwrqe1298",
+        isPremium: false,
+        created_at: Date.now(),
+      },
+      {
+        email: "me2@mail.com",
+        id: "1p2juwaxy218saiqoam2928",
+        name: "james bay",
+        password: "hsgwrqe1298",
+        isPremium: false,
+        created_at: Date.now(),
+      },
+      {
+        email: "me3@mail.com",
+        id: "juwy218saiqoam29jhqpao28",
+        name: "james bay",
+        password: "hsgwrqe1298",
+        isPremium: false,
+        created_at: Date.now(),
+      },
+    ];
 
+    const mockFindAll = jest.spyOn(dao, "findAll").mockResolvedValue(users);
+
+    const result = await userService.findAll({
+      filter: { isPremium: true },
+    });
+
+    expect(mockFindAll).toHaveBeenCalledWith({ filter: { isPremium: true } });
+    expect(result).toEqual(users);
+  });
 });
