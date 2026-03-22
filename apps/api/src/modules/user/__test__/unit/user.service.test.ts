@@ -6,6 +6,7 @@ import { UserService } from "../../user.service";
 describe("UserService", () => {
   let userService: UserService;
   let dao: UserDAO;
+
   const mockUser = {
     id: "1",
     email: "m@mail.com",
@@ -111,5 +112,30 @@ describe("UserService", () => {
 
     expect(mockDeleteById).toHaveBeenCalledWith("1");
     expect(result).toBeTruthy();
+  });
+
+  it("should updateById", async () => {
+    const mockUser = {
+      id: "1",
+      email: "my@mail.com",
+      name: "test",
+      created_at: Date.now(),
+      isPremium: true,
+      password: "wyhsg123",
+    };
+
+    const mockUpdateById = jest
+      .spyOn(dao, "updateById")
+      .mockResolvedValue(mockUser);
+
+    const user = await userService.insert({
+      email: "abcdef@mail.com",
+      name: "test",
+      password: "wyhsg123",
+    });
+    const result = await userService.updateById(user.id, { email: "my@mail.com" });
+
+    expect(mockUpdateById).toHaveBeenCalledWith(user.id, { email: "my@mail.com" });
+    expect(result).toMatchObject(expect.objectContaining({ email: "my@mail.com" }));
   });
 });
