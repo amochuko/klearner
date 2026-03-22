@@ -92,11 +92,24 @@ describe("UserService", () => {
 
   it("should findByEmail", async () => {
     const user = { ...mockUser, password_hash: "2iuwy18272" };
-    const mockFindByEmail = jest.spyOn(dao, "findByEmail").mockResolvedValue(user);
+    const mockFindByEmail = jest
+      .spyOn(dao, "findByEmail")
+      .mockResolvedValue(user);
 
     const result = await userService.findByEmail("m@mail.com");
 
     expect(mockFindByEmail).toHaveBeenCalledWith("m@mail.com");
     expect(result).toEqual(user);
+  });
+
+  it("should fdeleteById", async () => {
+    const mockDeleteById = jest
+      .spyOn(dao, "deleteById")
+      .mockResolvedValue(true);
+
+    const result = await userService.deleteById("1");
+
+    expect(mockDeleteById).toHaveBeenCalledWith("1");
+    expect(result).toBeTruthy();
   });
 });
