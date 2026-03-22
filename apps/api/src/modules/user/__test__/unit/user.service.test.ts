@@ -84,9 +84,19 @@ describe("UserService", () => {
       .spyOn(dao, "findById")
       .mockResolvedValue(mockUser);
 
-    const result = await userService.findById('1')
+    const result = await userService.findById("1");
 
-    expect(mockFindById).toHaveBeenCalledWith('1');
+    expect(mockFindById).toHaveBeenCalledWith("1");
     expect(result).toEqual(mockUser);
+  });
+
+  it("should findByEmail", async () => {
+    const user = { ...mockUser, password_hash: "2iuwy18272" };
+    const mockFindByEmail = jest.spyOn(dao, "findByEmail").mockResolvedValue(user);
+
+    const result = await userService.findByEmail("m@mail.com");
+
+    expect(mockFindByEmail).toHaveBeenCalledWith("m@mail.com");
+    expect(result).toEqual(user);
   });
 });
