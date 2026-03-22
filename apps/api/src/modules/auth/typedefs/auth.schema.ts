@@ -26,5 +26,8 @@ export const authSchema = gql`
   type AuthPayload implements MutationResponse {
     token: String!
     user: User!
+    success: Boolean!
+    message: String!
+    code: Int!
   }
 `;
