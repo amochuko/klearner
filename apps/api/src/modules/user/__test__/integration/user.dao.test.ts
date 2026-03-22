@@ -1,4 +1,4 @@
-import UserDAO from "../user.dao";
+import UserDAO from "../../user.dao";
 
 describe("UserDAO", () => {
   let userDao: UserDAO;
@@ -101,24 +101,13 @@ describe("UserDAO", () => {
   });
 
   it("confirms user by id", async () => {
-    const userId = "2w9wmsew1u3wd";
-
-    const spy = jest.spyOn(userDao, "insert").mockResolvedValue({
-      email: "abc@mail.com",
-      name: "roser russell",
-      id: userId,
-      isPremium: true,
-      created_at: Date.now(),
-    });
-
     const user = await userDao.insert({
       email: "abc@mail.com",
       name: "roser russell",
       password: "qoqiwuuqyhaodie",
     });
 
-    expect(spy).toHaveBeenCalled();
-    expect(user.id).toBe(userId);
+    expect(user).toBeDefined();
   });
 
   it("confirms user is update by id", async () => {
