@@ -6,6 +6,14 @@ import { UserService } from "../../user.service";
 describe("UserService", () => {
   let userService: UserService;
   let dao: UserDAO;
+  const mockUser = {
+    id: "1",
+    email: "m@mail.com",
+    name: "test",
+    created_at: Date.now(),
+    isPremium: true,
+    password: "wyhsg123",
+  };
 
   beforeEach(() => {
     dao = new UserDAO();
@@ -69,5 +77,16 @@ describe("UserService", () => {
 
     expect(mockFindAll).toHaveBeenCalledWith({ filter: { isPremium: true } });
     expect(result).toEqual(users);
+  });
+
+  it("should findById", async () => {
+    const mockFindById = jest
+      .spyOn(dao, "findById")
+      .mockResolvedValue(mockUser);
+
+    const result = await userService.findById('1')
+
+    expect(mockFindById).toHaveBeenCalledWith('1');
+    expect(result).toEqual(mockUser);
   });
 });
