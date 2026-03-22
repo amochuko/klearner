@@ -43,7 +43,7 @@ export const userSchema = gql`
   }
 
   input UserFilterArgsInput {
-    byEmail: String
+    isPremium: Boolean
     skip: Int
     take: Int
     term: String
