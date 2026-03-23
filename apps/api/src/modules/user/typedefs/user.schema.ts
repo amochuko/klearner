@@ -16,7 +16,7 @@ export const userSchema = gql`
     deleteUserById(id: ID): Boolean
   }
 
-  type User implements CommonType {
+  type User implements BaseType {
     id: ID!
     name: String!
     email: String!
