@@ -8,8 +8,8 @@ export const authSchema = gql`
   }
 
   extend type Mutation {
-    register(input: AuthRegisterInput!): AuthPayload!
-    login(input: AuthLoginInput!): AuthPayload!
+    register(input: AuthRegisterInput!): AuthPayloadResponse!
+    login(input: AuthLoginInput!): AuthPayloadResponse!
   }
 
   input AuthRegisterInput {
@@ -23,7 +23,7 @@ export const authSchema = gql`
     password: String!
   }
 
-  type AuthPayload implements MutationResponse {
+  type AuthPayloadResponse implements BaseMutationResponse {
     token: String!
     user: User!
     success: Boolean!
